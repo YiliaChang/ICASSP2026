@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="Towards Privacy-Preserving Fine-Grained Visual Classification via Hierarchical Learning from Label Proportions">
+  <meta name="keywords" content="FGVC, privacy, learning from label proportions, hierarchical learning">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Towards Privacy-Preserving Fine-Grained Visual Classification via Hierarchical Learning from Label Proportions</title>
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script> -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="./static/images/favicon.svg">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="https://YiliaChang.github.io">
+      <span class="icon">
+          <i class="fas fa-home"></i>
+      </span>
+      </a>
+
+      <!-- <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">
+          More Research
+        </a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="https://hypernerf.github.io">
+            HyperNeRF
+          </a>
+          <a class="navbar-item" href="https://nerfies.github.io">
+            Nerfies
+          </a>
+          <a class="navbar-item" href="https://latentfusion.github.io">
+            LatentFusion
+          </a>
+          <a class="navbar-item" href="https://photoshape.github.io">
+            PhotoShape
+          </a>
+        </div>
+      </div> -->
+    </div>
+
+  </div>
+</nav>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">Towards Privacy-Preserving Fine-Grained Visual Classification via Hierarchical Learning from Label Proportions</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://YiliaChang.github.io">Jinyi Chang</a><sup>1</sup>,</span>
+            <span class="author-block">
+              <a href="https://www.dongliangchang.cn/">Dongliang Chang</a><sup>1</sup>,</span>
+            <span class="author-block">
+              <a href="https://leichenthu.github.io/">Lei Chen</a><sup>2</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://yuby14.github.io/">Bingyao Yu</a><sup>2</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://gh-home.github.io/">Heng Guo</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://zhanyuma.cn/">Zhanyu Ma</a><sup>1</sup>,
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Beijing University of Posts and Telecommunication,</span>
+            <span class="author-block"><sup>2</sup>Tsinghua University</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href="https://arxiv.org/pdf/2505.23031"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2505.23031"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <!-- Code Link. -->
+              <span class="link-block">
+                <!-- <a href="https://github.com/google/nerfies" -->
+                 <a href=""
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                  </a>
+              </span>
+              <!-- Dataset Link. -->
+              <span class="link-block">
+                <!-- <a href="https://github.com/google/nerfies/releases/tag/0.1" -->
+                 <a href=""
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="far fa-images"></i>
+                  </span>
+                  <span>Data</span>
+                  </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body" style="text-align: center;"> 
+      <img src="./static/images/teaser.jpg"
+                 class="interpolation-image"
+                 alt="Interpolation end reference image."
+                 style="width: 500px; height: auto;"/>
+      <!-- <h3 class="subtitle has-text-centered">
+        Traditional FGVC vs. Our Privacy-Preserving FGVC utilizing Learning from Label Proportions (LLP).
+      </h3> -->
+      <p class="is-bold">Traditional FGVC vs. Our Privacy-Preserving FGVC utilizing Learning from Label Proportions (LLP).</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- <section class="hero is-light is-small">
+  <div class="hero-body">
+    <div class="container">
+      <div id="results-carousel" class="carousel results-carousel">
+        <div class="item item-steve">
+          <video poster="" id="steve" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/steve.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-chair-tp">
+          <video poster="" id="chair-tp" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/chair-tp.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-shiba">
+          <video poster="" id="shiba" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/shiba.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-fullbody">
+          <video poster="" id="fullbody" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/fullbody.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-blueshirt">
+          <video poster="" id="blueshirt" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/blueshirt.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-mask">
+          <video poster="" id="mask" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/mask.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-coffee">
+          <video poster="" id="coffee" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/coffee.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="item item-toby">
+          <video poster="" id="toby" autoplay controls muted loop playsinline height="100%">
+            <source src="./static/videos/toby2.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            In recent years, Fine-Grained Visual Classification (FGVC) has achieved impressive recognition accuracy, despite minimal inter-class variations. 
+            However, existing methods heavily rely on instance-level labels, making them impractical in privacy-sensitive scenarios such as medical image analysis. 
+          </p>
+          <p>
+            This paper aims to enable accurate fine-grained recognition without direct access to instance labels.
+            To achieve this, we leverage the Learning from Label Proportions (LLP) paradigm, which requires only bag-level labels for efficient training. 
+            Unlike existing LLP-based methods, our framework explicitly exploits the hierarchical nature of fine-grained datasets, enabling progressive feature granularity refinement and improving classification accuracy.
+            We propose <b>Learning from Hierarchical Fine-Grained Label Proportions (LHFGLP)</b>, a framework that incorporates Unrolled Hierarchical Fine-Grained Sparse Dictionary Learning, transforming handcrafted iterative approximation into learnable network optimization.
+            Additionally, our proposed Hierarchical Proportion Loss provides hierarchical supervision, further enhancing classification performance.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Method. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Method</h2>
+        <div class="content has-text-justified">
+          <p>
+            We propose <b>Learning from Hierarchical Fine-Grained Label Proportions (LHFGLP)</b>, a novel framework that combines Learning from Label Proportions (LLP) with the inherent hierarchical structure of fine-grained data.
+            Unlike conventional LLP approaches, <b>LHFGLP</b> aligns bag-level supervision with fine-grained feature learning, enabling progressive refinement of feature granularity through a hierarchical learning process.
+          </p>
+          <!-- <p>
+            This paper aims to enable accurate fine-grained recognition without direct access to instance labels.
+            To achieve this, we leverage the Learning from Label Proportions (LLP) paradigm, which requires only bag-level labels for efficient training. 
+            Unlike existing LLP-based methods, our framework explicitly exploits the hierarchical nature of fine-grained datasets, enabling progressive feature granularity refinement and improving classification accuracy.
+            We propose Learning from Hierarchical Fine-Grained Label Proportions (LHFGLP), a framework that incorporates Unrolled Hierarchical Fine-Grained Sparse Dictionary Learning, transforming handcrafted iterative approximation into learnable network optimization.
+            Additionally, our proposed Hierarchical Proportion Loss provides hierarchical supervision, further enhancing classification performance.
+          </p> -->
+        </div>
+        <!-- <div class="column is-3 has-text-centered">
+            <img src="./static/images/interpolate_end.jpg"
+                 class="interpolation-image"
+                 alt="Interpolation end reference image."/>
+            <p class="is-bold">End Frame</p>
+          </div> -->
+        <div class="hero-body" style="text-align: center;"> 
+          <img src="./static/images/method1.jpg"
+                    class="interpolation-image"
+                    alt="Interpolation end reference image."
+                    style="width: 800px; height: auto;"/>
+          <p class="is-bold">Our Learning from Hierarchical Fine-Grained Label Proportions (LHFGLP) framework.</p>
+        </div>
+        <div class="content has-text-justified">
+          <p>
+            The core of our framework is the <b>Unrolled Hierarchical Fine-Grained Sparse Dictionary Learning</b>, which reformulates the handcrafted iterative approximation into an end-to-end learnable network optimization process via deep unrolling.
+            Our </b>Hierarchical Proportion Loss</b> further enhances the learning process by providing supervision at multiple levels of the hierarchy, ensuring that the model learns to capture fine-grained features effectively.
+          </p>
+        </div>
+        <div class="hero-body" style="text-align: center;"> 
+          <img src="./static/images/method2.jpg"
+                    class="interpolation-image"
+                    alt="Interpolation end reference image."
+                    style="width: 400px; height: auto;"/>
+          <p class="is-bold">Our Unrolled Hierarchical Fine-Grained Sparse Dictionary Learning strategy.</p>
+        </div>
+      </div>
+    </div>
+    <!--/ Method. -->
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Quantitative Evaluation. 定量 -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Quantitative Evaluation</h2>
+        <div class="content has-text-justified">
+          <p>
+            Our LHFGLP performs the best among other mainstream LLP-based methods.
+            Experimental results on all three LLP-based FGVC datasets show that LHFGLP significantly enhances fine-grained feature extraction, improving the classification performance with privacy preservation.
+          </p>
+        </div>
+        <div class="hero-body" style="text-align: center;"> 
+          <img src="./static/images/exp1.jpg"
+                    class="interpolation-image"
+                    alt="Interpolation end reference image."
+                    style="width: 500px; height: auto;"/>
+          <!-- <p class="is-bold">Qualitative Evaluations.</p> -->
+        </div>
+      </div>
+    </div>
+    <!--/ Quantitative Evaluation. -->
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Qualitative Evaluation. 定性-->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Qualitative Evaluation</h2>
+        <div class="content has-text-justified">
+          <p>
+            Visual comparison also demonstrates the effectiveness of our LHFGLP.
+            While the LLP paradigm resulted in a more chaotic feature space with intertwined categories, our LHFGLP generated clearer decision boundaries and better-separated feature representations.
+            Our LHFGLP is able to focus on more discriminative regions, while Vanilla ResNet-50 and LLP showed less effective localization.
+          </p>
+        </div>
+        <div class="hero-body" style="text-align: center;"> 
+          <img src="./static/images/exp2.jpg"
+                    class="interpolation-image"
+                    alt="Interpolation end reference image."
+                    style="width: 800px; height: auto;"/>
+          <!-- <p class="is-bold">Qualitative Evaluations.</p> -->
+        </div>
+      </div>
+    </div>
+    <!--/ Qualitative Evaluation. -->
+  </div>
+</section>
+
+
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{chang2025towards,
+  title={Towards Privacy-Preserving Fine-Grained Visual Classification via Hierarchical Learning from Label Proportions},
+  author={Chang, Jinyi and Chang, Dongliang and Chen, Lei and Yu, Bingyao and Ma, Zhanyu},
+  journal={arXiv preprint arXiv:2505.23031},
+  year={2025}
+}</code></pre>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link"
+         href="https://arxiv.org/abs/2505.23031" class="external-link" disabled>
+        <i class="fas fa-file-pdf"></i>
+      </a>
+      <a class="icon-link" href="https://yiliachang.github.io" class="external-link" disabled>
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website template is adapted from <a href="https://github.com/nerfies/nerfies.github.io">NeRFies</a> and is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0 License.</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
